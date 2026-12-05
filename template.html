@@ -38,7 +38,6 @@
       <div class="hero-foot"><span>{{photoCredit}}</span></div>
     </section>
     <div class="demo-strip"><div class="wrap"><span class="demo-marker"></span>{{demoBanner}}</div></div>
-    <div class="marquee" aria-hidden="true"><div>{{marquee}}{{marquee}}</div></div>
 
     <section id="services" class="section wrap">
       <div class="section-top"><div><h2>Услуги студии</h2></div><p>Выберите нужные работы. Ориентировочную стоимость для вашего автомобиля можно рассчитать на сайте.</p></div>
@@ -75,12 +74,34 @@
       </div>
     </section>
 
+    <section id="film-zones" class="section wrap">
+      <div class="section-top"><div><h2>Зоны оклейки</h2></div><p>Выберите пакет, чтобы увидеть, какие детали закроет защитная плёнка.</p></div>
+      <div class="film-layout">
+        <div class="film-visual">
+          <svg class="film-car" viewBox="0 0 280 450" role="img" aria-labelledby="film-scheme-title">
+            <title id="film-scheme-title">Схема оклейки автомобиля, вид сверху</title>
+            <g fill="#090b10"><rect x="36" y="52" width="31" height="74" rx="8"/><rect x="213" y="52" width="31" height="74" rx="8"/><rect x="36" y="325" width="31" height="72" rx="8"/><rect x="213" y="325" width="31" height="72" rx="8"/></g>
+            <path fill="#242a35" stroke="#8b9ab2" stroke-width="2" d="M140 18C74 18 53 34 49 83L46 166 53 308 49 363Q49 432 140 432Q231 432 231 363L227 308 234 166 231 83C227 34 206 18 140 18Z"/>
+            <g data-zone="front"><path d="M140 26Q73 25 58 57L53 79Q140 59 227 79L222 57Q207 25 140 26Z"/><path d="M83 76Q140 65 197 76L190 142Q140 130 90 142Z"/><path d="M55 85L76 78 84 146 52 161ZM225 85L204 78 196 146 228 161Z"/><path d="M52 161Q24 155 23 173L51 181ZM228 161Q256 155 257 173L229 181Z"/></g>
+            <g data-zone="body"><path d="M106 200Q140 194 174 200L177 285Q140 290 103 285Z"/><path d="M55 183L79 167 88 261 58 266ZM225 183L201 167 192 261 222 266Z"/><path d="M58 272L89 267 90 309 54 342ZM222 272L191 267 190 309 226 342Z"/><path d="M79 345Q140 359 201 345L218 382Q140 410 62 382Z"/><path d="M58 388Q140 414 222 388Q213 424 140 425Q67 424 58 388Z"/></g>
+            <g data-zone="risk"><path d="M49 190L55 187 59 303 53 320ZM231 190L225 187 221 303 227 320Z"/><path d="M63 238H77V246H63ZM203 238H217V246H203ZM65 282H79V290H65ZM201 282H215V290H201Z"/><path d="M104 388Q140 395 176 388V398Q140 405 104 398Z"/></g>
+            <g fill="#111622" stroke="#65738a"><path d="M92 150Q140 138 188 150L177 192Q140 186 103 192Z"/><path d="M103 292Q140 299 177 292L194 337Q140 348 86 337Z"/></g>
+          </svg>
+        </div>
+        <div class="film-options">
+          <div class="film-buttons" role="group" aria-label="Пакет оклейки"></div>
+          <div class="film-details" aria-live="polite"><h3 id="film-name"></h3><p id="film-detail"></p><strong id="film-price"></strong></div>
+          <a class="btn" id="film-calculate" href="#calculator">Рассчитать этот пакет</a>
+        </div>
+      </div>
+    </section>
     <section id="calculator" class="section wrap">
       <div class="section-top"><div><h2>Калькулятор</h2></div><p>Выберите класс автомобиля и отдельные услуги. Пакеты указаны в прайсе выше.</p></div>
       <div class="calculator-layout">
         <div class="calc-fields">
           <label for="car-class">Класс автомобиля</label><select id="car-class">{{classes}}</select>
           <fieldset><legend>Услуги</legend>{{options}}</fieldset>
+          <div class="film-calc" hidden><label for="film-package">Пакет защитной плёнки</label><select id="film-package"><option value="">Оклейка отдельных зон</option></select></div>
         </div>
         <aside class="calc-result">
           <p>Предварительная стоимость</p>
@@ -97,7 +118,7 @@
 
     <section id="studio" class="section studio-section">
       <div class="wrap studio-layout">
-        <figure><img src="{{studio}}" alt="Мастер осматривает лакокрасочное покрытие под инспекционной лампой" loading="lazy" decoding="async" width="900" height="600"><figcaption>Осмотр покрытия под инспекционной лампой</figcaption></figure>
+        <figure><img src="{{studio}}" alt="Мастер осматривает лакокрасочное покрытие под инспекционной лампой" loading="lazy" decoding="async" width="900" height="600"><figcaption>Под боковым светом видны риски и следы моек. По ним мастер подбирает глубину полировки.</figcaption></figure>
         <div><h2>Детали видны<br>под светом</h2><p class="lede">В концепции {{brand}} боксы разделены на зоны подготовки, коррекции и нанесения покрытий.</p><dl>{{materials}}</dl></div>
       </div>
     </section>

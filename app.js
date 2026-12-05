@@ -54,7 +54,7 @@
   });
   if ('IntersectionObserver' in window) {
     const idle = new IntersectionObserver(items => items.forEach(i => i.target.classList.toggle('off', !i.isIntersecting)));
-    document.querySelectorAll('.hero, .marquee, .calc-result').forEach(el => idle.observe(el));
+    document.querySelectorAll('.hero, .calc-result').forEach(el => idle.observe(el));
   }
 
   const filters = [...document.querySelectorAll('[data-filter]')];
@@ -73,6 +73,9 @@
   }));
 
   const classSelect = document.querySelector('#car-class');
+  const filmSelect = document.querySelector('#film-package');
+  const filmInput = document.querySelector('#calc-film');
+  const filmButtons = document.querySelector('.film-buttons');
   const serviceInputs = [...document.querySelectorAll('.check input')];
   const output = document.querySelector('#estimate');
   const display = document.querySelector('#estimate-display');
@@ -140,7 +143,10 @@
   function updateEstimate() {
     const car = studio.classes.find(item => item.id === classSelect.value);
     const chosen = new Set(serviceInputs.filter(input => input.checked).map(input => input.value));
-    const services = studio.services.filter(item => chosen.has(item.id));
+    const filmPackage = studio.filmPackages[filmSelect.value];
+    filmSelect.parentElement.hidden = !filmInput.checked;
+    const services = studio.services.filter(item => chosen.has(item.id)).map(item =>
+      item.id === 'film' && filmPackage ? { ...item, name: filmPackage.name, price: filmPackage.price } : item);
     const prices = services.map(item => Math.round(item.price * car.factor / 100) * 100);
     const amount = prices.reduce((sum, price) => sum + price, 0);
     const total = money.format(amount);
@@ -155,6 +161,34 @@
   }
 
   classSelect.addEventListener('change', updateEstimate);
+  filmSelect.addEventListener('change', updateEstimate);
+  let activeFilm = 0;
+  const chooseFilm = index => {
+    activeFilm = index;
+    const pack = studio.filmPackages[index];
+    document.querySelector('#film-name').textContent = pack.name;
+    document.querySelector('#film-detail').textContent = pack.detail;
+    document.querySelector('#film-price').textContent = 'от ' + money.format(pack.price);
+    filmButtons.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    document.querySelectorAll('.film-car [data-zone]').forEach(zone => {
+      zone.classList.toggle('covered', pack.zones.includes(zone.dataset.zone));
+    });
+  };
+  studio.filmPackages.forEach((pack, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter';
+    button.textContent = pack.name;
+    button.addEventListener('click', () => chooseFilm(index));
+    filmButtons.append(button);
+    filmSelect.add(new Option(pack.name, String(index)));
+  });
+  chooseFilm(0);
+  document.querySelector('#film-calculate').addEventListener('click', () => {
+    filmInput.checked = true;
+    filmSelect.value = String(activeFilm);
+    updateEstimate();
+  });
   serviceInputs.forEach(input => input.addEventListener('change', updateEstimate));
   document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
     const input = serviceInputs.find(item => item.value === link.dataset.service);

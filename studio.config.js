@@ -22,7 +22,7 @@ window.studio = {
   services: [
     { id: 'polish', image: 'assets/service-polish.jpg', name: 'Полировка кузова', detail: 'Работа с мелкими царапинами, матовостью и следами моек.', price: 12000 },
     { id: 'ceramic', image: 'assets/service-ceramic.jpg', name: 'Керамическое покрытие', detail: 'Гидрофобный слой, который упрощает уход за кузовом.', price: 18000 },
-    { id: 'film', image: 'assets/service-film.jpg', name: 'Защитная плёнка', detail: 'Оклейка зон риска прозрачным полиуретаном.', price: 45000 },
+    { id: 'film', image: 'assets/service-film.jpg', name: 'Защитная плёнка', detail: 'Локальная оклейка отдельных деталей прозрачным полиуретаном.', price: 45000 },
     { id: 'interior', image: 'assets/service-interior.jpg', name: 'Химчистка салона', detail: 'Очистка ковролина, обивки, кожи и внутренних поверхностей.', price: 9000 },
     { id: 'restore', image: 'assets/service-restore.jpg', name: 'Восстановление внешнего вида', detail: 'Удаление стойких загрязнений, уход за оптикой и пластиком.', price: 7000 }
   ],
@@ -31,15 +31,19 @@ window.studio = {
     { id: 'sedan', name: 'Седан / универсал', factor: 1.15 },
     { id: 'suv', name: 'Кроссовер / внедорожник', factor: 1.35 }
   ],
+  filmPackages: [
+    { name: 'Фронтальная зона', price: 65000, zones: ['front'], detail: 'Капот, передний бампер, передние крылья и зеркала.' },
+    { name: 'Зоны риска', price: 89000, zones: ['front', 'risk'], detail: 'Фронтальная зона, пороги, зоны под ручками и кромка багажника.' },
+    { name: 'Полная оклейка', price: 190000, zones: ['front', 'risk', 'body'], detail: 'Все наружные окрашенные панели кузова.' }
+  ],
   works: [
-    { id: 'bmw', name: 'BMW M4', image: 'assets/bmw.jpg', tags: ['polish', 'ceramic'], description: 'Двухэтапная полировка и нанесение керамического покрытия.' },
+    { id: 'bmw', name: 'BMW M4', image: 'assets/bmw.jpg', tags: ['polish', 'ceramic'], description: 'Двухэтапная полировка кузова · керамическое покрытие на окрашенных панелях.' },
     { id: 'audi', name: 'Audi RS6 Avant', image: 'assets/audi.jpg', tags: ['film'], description: 'Полиуретановая плёнка на капот, передний бампер и зеркала.' },
     { id: 'defender', name: 'Land Rover Defender', image: 'assets/defender.jpg', tags: ['interior', 'restore'], description: 'Химчистка салона и восстановление внешнего пластика.' }
   ],
   packages: [
     { name: 'Внешний вид', detail: 'Полировка кузова и уход за внешним пластиком', price: 17000 },
-    { name: 'Блеск и уход', detail: 'Полировка кузова и керамическое покрытие', price: 27000 },
-    { name: 'Защита передней части', detail: 'Плёнка на капот, бампер, зеркала и передние крылья', price: 65000 }
+    { name: 'Блеск и уход', detail: 'Полировка кузова и керамическое покрытие', price: 27000 }
   ],
   materials: [
     ['Осмотр', 'Инспекционные лампы и толщиномер для оценки лакокрасочного покрытия.'],

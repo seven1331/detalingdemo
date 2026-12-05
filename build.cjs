@@ -23,7 +23,6 @@ const fields = {
   theme: Object.entries(s.theme).map(([key, color]) => '--' + key + ':' + color).join(';'),
   brandLockup: '<a href="#" class="brand" aria-label="' + escape(s.brand) + ' — главная"><img src="' + escape(s.logo) +
     '" width="38" height="38" alt=""><span><strong>' + escape(s.brand) + '</strong><small>' + escape(s.subtitle) + '</small></span></a>',
-  marquee: [...s.services.map(i => i.name), s.brand].map(n => '<span>' + escape(n) + '</span>').join(''),
   svcImg: escape(s.services[0].image),
   demoBanner: escape(s.demoBanner),
   photoCredit: escape(s.photoCredit),
@@ -38,7 +37,7 @@ const fields = {
     escape(item.image) + '" alt="' + escape(item.name) + ' в детейлинг-боксе" loading="lazy" decoding="async" width="900" height="600">' +
     '<div class="project-copy"><h3>' + escape(item.name) + '</h3><p>' + escape(item.description) + '</p></div></article>'),
   prices: rows(s.services, item => '<tr><td>' + escape(item.name) + '</td><td>' + from(item.price) + '</td></tr>'),
-  packages: rows(s.packages, item => '<tr><td>' + escape(item.name) + '<small>' + escape(item.detail) + '</small></td><td>' +
+  packages: rows([...s.packages, ...s.filmPackages], item => '<tr><td>' + escape(item.name) + '<small>' + escape(item.detail) + '</small></td><td>' +
     from(item.price) + '</td></tr>'),
   classes: rows(s.classes, item => '<option value="' + escape(item.id) + '">' + escape(item.name) + '</option>'),
   options: rows(s.services, item => '<label class="check"><input id="calc-' + escape(item.id) + '" value="' +
