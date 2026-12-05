@@ -173,6 +173,7 @@
     document.querySelectorAll('.film-car [data-zone]').forEach(zone => {
       zone.classList.toggle('covered', pack.zones.includes(zone.dataset.zone));
     });
+    document.querySelector('.film-visual').dispatchEvent(new CustomEvent('film-coverage', { detail: pack.zones }));
   };
   studio.filmPackages.forEach((pack, index) => {
     const button = document.createElement('button');
@@ -184,6 +185,49 @@
     filmSelect.add(new Option(pack.name, String(index)));
   });
   chooseFilm(0);
+  const filmVisual = document.querySelector('.film-visual');
+  const filmViewButtons = [...filmVisual.querySelectorAll('[data-film-view]')];
+  const filmTop = filmVisual.querySelector('.film-car');
+  const filmThree = filmVisual.querySelector('.film-three');
+  const filmViewStatus = filmVisual.querySelector('.film-view-status');
+  let loadViewer;
+  let requestedView = 'top';
+
+  function showFilmView(view) {
+    filmTop.classList.toggle('view-hidden', view === '3d');
+    filmThree.hidden = view !== '3d';
+    filmViewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filmView === view)));
+  }
+
+  filmViewButtons.forEach(button => button.addEventListener('click', async () => {
+    requestedView = button.dataset.filmView;
+    filmViewStatus.hidden = true;
+    if (requestedView === 'top') {
+      showFilmView('top');
+      return;
+    }
+    if (!loadViewer) {
+      loadViewer = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'film-viewer.js';
+        script.onload = () => resolve(window.mountFilmViewer);
+        script.onerror = () => { script.remove(); reject(new Error('3D viewer unavailable')); };
+        document.head.append(script);
+      }).then(mount => mount(filmVisual));
+    }
+    try {
+      const viewer = await loadViewer;
+      if (requestedView !== '3d') return;
+      showFilmView('3d');
+      viewer.setCoverage(studio.filmPackages[activeFilm].zones);
+    } catch {
+      loadViewer = null;
+      if (requestedView !== '3d') return;
+      showFilmView('top');
+      filmViewStatus.textContent = '3D-схема недоступна. Можно использовать вид сверху.';
+      filmViewStatus.hidden = false;
+    }
+  }));
   document.querySelector('#film-calculate').addEventListener('click', () => {
     filmInput.checked = true;
     filmSelect.value = String(activeFilm);

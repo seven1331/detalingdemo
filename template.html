@@ -78,6 +78,19 @@
       <div class="section-top"><div><h2>Зоны оклейки</h2></div><p>Выберите пакет, чтобы увидеть, какие детали закроет защитная плёнка.</p></div>
       <div class="film-layout">
         <div class="film-visual">
+          <div class="film-view-switch" role="group" aria-label="Вид схемы">
+            <button type="button" data-film-view="top" aria-pressed="true">Сверху</button>
+            <button type="button" data-film-view="3d" aria-pressed="false">Повернуть в 3D</button>
+          </div>
+          <div class="film-three" hidden>
+            <canvas tabindex="0" aria-label="Трёхмерная схема кузова. Поворот стрелками или перетаскиванием." ></canvas>
+            <div class="film-orbit-controls">
+              <button type="button" data-orbit="left" aria-label="Повернуть влево">←</button>
+              <button type="button" data-orbit="reset">Сбросить вид</button>
+              <button type="button" data-orbit="right" aria-label="Повернуть вправо">→</button>
+            </div>
+          </div>
+          <p class="film-view-status" role="status" hidden></p>
           <svg class="film-car" viewBox="0 0 280 450" role="img" aria-labelledby="film-scheme-title">
             <title id="film-scheme-title">Схема оклейки автомобиля, вид сверху</title>
             <g fill="#090b10"><rect x="36" y="52" width="31" height="74" rx="8"/><rect x="213" y="52" width="31" height="74" rx="8"/><rect x="36" y="325" width="31" height="72" rx="8"/><rect x="213" y="325" width="31" height="72" rx="8"/></g>
