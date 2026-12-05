@@ -62,7 +62,6 @@ nav a:hover{color:#fff}
 .film-car [data-zone]{fill:#283cc9;fill-opacity:0;stroke:#e2e8ff;stroke-width:1.55;stroke-opacity:0;stroke-linejoin:round;transition:fill-opacity .28s,stroke-opacity .28s}
 .film-car image{filter:brightness(.88)}
 .film-car .covered{fill:#344cff;fill-opacity:.48;stroke-opacity:.88}
-.film-photo-credit{margin:0;text-align:center;color:#aab4ca;font-size:12px}.film-photo-credit a{color:inherit;text-underline-offset:3px}
 .film-buttons{display:flex;gap:8px;flex-wrap:wrap}
 .film-details{padding:24px 0;min-height:148px}
 .film-details p{margin:8px 0;color:#515662}
