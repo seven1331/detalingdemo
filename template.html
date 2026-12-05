@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <meta name="theme-color" content="{{bg}}">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <link rel="icon" href="{{logo}}" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>:root{ {{theme}} }</style>
+  <script defer src="studio.config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      {{brandLockup}}
+      <button class="menu btn-outline" type="button" aria-controls="navigation" aria-expanded="false">Меню</button>
+      <nav id="navigation" aria-label="Основное меню">
+        <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#prices">Стоимость</a><a href="#studio">Студия</a>
+      </nav>
+      <div class="header-actions">{{phone}}<a class="btn btn-small" href="#booking">Записаться</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage" id="hero-stage"><picture class="hero-base"><source media="(max-width: 640px)" srcset="{{heroMobile}}"><img src="{{hero}}" alt="Графитовое спортивное купе в детейлинг-боксе" width="1600" height="1067" fetchpriority="high"></picture></div>
+      <svg class="orbit" viewBox="0 0 800 800" aria-hidden="true" fill="none"><g class="o1"><ellipse cx="400" cy="400" rx="380" ry="150" transform="rotate(-24 400 400)"/><circle cx="745" cy="262" r="7"/></g><g class="o2"><ellipse cx="400" cy="400" rx="300" ry="300"/><circle cx="400" cy="100" r="5"/></g><g class="o3"><ellipse cx="400" cy="400" rx="210" ry="90" transform="rotate(38 400 400)"/><circle cx="212" cy="330" r="4"/></g></svg>
+      <div class="wrap hero-inner"><h1 id="hero-title">Кузов<br><em>как новый</em><span class="hero-period">.</span></h1></div>
+      <div class="wrap hero-bottom"><div><p class="hero-summary">Полировка, керамика, плёнка и химчистка в {{cityIn}}. Каждую зону показываем под инспекционной лампой.</p></div><div class="actions"><a class="btn" href="#booking">Записаться на осмотр</a><a class="btn btn-outline" href="#works">Смотреть работы</a></div></div>
+      <div class="hero-foot"><span>{{photoCredit}}</span></div>
+    </section>
+    <div class="demo-strip"><div class="wrap"><span class="demo-marker"></span>{{demoBanner}}</div></div>
+    <div class="marquee" aria-hidden="true"><div>{{marquee}}{{marquee}}</div></div>
+
+    <section id="services" class="section wrap">
+      <div class="section-top"><div><h2>Услуги студии</h2></div><p>Выберите нужные работы. Ориентировочную стоимость для вашего автомобиля можно рассчитать на сайте.</p></div>
+      <div class="svc-layout"><figure class="svc-stage"><img id="svc-img" src="{{svcImg}}" alt="" width="900" height="600"></figure><ul class="service-list">{{services}}</ul></div>
+    </section>
+
+    <section id="comparison" class="section compare-section">
+      <div class="wrap">
+        <div class="section-top"><div><h2>До и после</h2></div><p>Потяните ручку. Имитация показывает, как меняется отражение после полировки.</p></div>
+        <div class="comparison" id="comparison-frame">
+          <img width="1200" height="800" loading="lazy" decoding="async" src="{{after}}" alt="Поверхность капота после полировки">
+          <img class="comparison-before" width="1200" height="800" loading="lazy" decoding="async" src="{{before}}" alt="Поверхность капота до полировки">
+          <span class="photo-label before-label">До</span><span class="photo-label after-label">После</span>
+          <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input id="comparison-range" type="range" min="0" max="100" value="50" aria-label="Доля фотографии до полировки" aria-valuetext="50% кадра до полировки">
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section wrap">
+      <div class="section-top"><div><h2>Выполненные работы</h2></div><p>Три автомобиля, три задачи. От коррекции лака до ухода за салоном.</p></div>
+      <div class="filters" role="group" aria-label="Фильтр работ">{{filters}}</div>
+      <div class="projects">{{works}}</div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+    </section>
+
+    <section id="prices" class="section prices-section">
+      <div class="wrap">
+        <div class="section-top"><div><h2>Стоимость работ</h2></div><p>Цены указаны для компактного автомобиля. Итог зависит от размеров, состояния поверхностей и объёма работ.</p></div>
+        <div class="price-layout">
+          <table><caption>Отдельные услуги</caption><thead><tr><th scope="col">Работа</th><th scope="col">Цена</th></tr></thead><tbody>{{prices}}</tbody></table>
+          <table><caption>Пакеты</caption><thead><tr><th scope="col">Что входит</th><th scope="col">Цена</th></tr></thead><tbody>{{packages}}</tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section wrap">
+      <div class="section-top"><div><h2>Калькулятор</h2></div><p>Выберите класс автомобиля и отдельные услуги. Пакеты указаны в прайсе выше.</p></div>
+      <div class="calculator-layout">
+        <div class="calc-fields">
+          <label for="car-class">Класс автомобиля</label><select id="car-class">{{classes}}</select>
+          <fieldset><legend>Услуги</legend>{{options}}</fieldset>
+        </div>
+        <aside class="calc-result">
+          <p>Предварительная стоимость</p>
+          <div id="estimate-display" class="estimate-display" aria-hidden="true">0 ₽</div>
+          <output class="sr-only" id="estimate" for="car-class {{estimateFor}}" aria-live="polite">0 ₽</output>
+          <p id="estimate-summary">Выберите хотя бы одну услугу</p>
+          <div class="estimate-basket">
+            <ul id="estimate-items" class="estimate-items" aria-label="Расшифровка расчёта" hidden></ul>
+          </div>
+          <button type="button" class="btn" id="use-estimate" disabled>Перенести расчёт в заявку</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="studio" class="section studio-section">
+      <div class="wrap studio-layout">
+        <figure><img src="{{studio}}" alt="Мастер осматривает лакокрасочное покрытие под инспекционной лампой" loading="lazy" decoding="async" width="900" height="600"><figcaption>Осмотр покрытия под инспекционной лампой</figcaption></figure>
+        <div><h2>Детали видны<br>под светом</h2><p class="lede">В концепции {{brand}} боксы разделены на зоны подготовки, коррекции и нанесения покрытий.</p><dl>{{materials}}</dl></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="process">
+      <div class="section-top"><div><h2>Как проходит работа</h2></div></div>
+      <ol class="steps">{{steps}}</ol>
+    </section>
+
+    <section class="section booking-section" id="booking">
+      <div class="wrap booking-layout">
+        <div><h2>Запись на осмотр</h2><p class="lede">Укажите автомобиль и желаемые работы.</p><address>{{phone}}<p>{{address}}</p><p>{{hours}}</p></address></div>
+        <form id="booking-form">
+          <div id="booking-selection" hidden></div>
+          <div class="form-pair">
+            <label>Имя<input name="name" autocomplete="given-name" required minlength="2" maxlength="60" placeholder="Как к вам обращаться"></label>
+            <label>Телефон
+              <span class="phone-field">
+                <span class="phone-prefix" aria-hidden="true">+7</span>
+                <input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" required placeholder="(___) ___-__-__" aria-describedby="phone-help">
+              </span>
+            </label>
+            <span class="sr-only" id="phone-help">Код +7 уже указан. Введите 10 цифр номера.</span>
+          </div>
+          <label>Автомобиль<input name="car" required maxlength="80" placeholder="Марка и модель"></label>
+          <label>Что нужно сделать <span>· по желанию</span><textarea name="notes" rows="3" maxlength="400" placeholder="Например, осмотреть кузов перед полировкой"></textarea></label>
+          <p class="form-note">Демонстрационная форма. Данные не отправляются и не сохраняются.</p>
+          <button class="btn" type="submit">Проверить заявку</button>
+          <p id="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wordmark" aria-hidden="true">{{brand}}</div><div class="wrap footer-inner">{{brandLockup}}<p>Демонстрационный проект · {{city}}</p><a href="#main">К началу страницы ↑</a></div></footer>
+</body>
+</html>
